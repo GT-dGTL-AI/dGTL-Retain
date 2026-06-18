@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dGTL Retain — AI Call Intelligence Platform</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- TOP NAV -->
+  <header class="top-nav">
+    <div class="nav-brand" onclick="switchModule('home')" style="cursor:pointer">
+      <div class="brand-icon">R</div>
+      <div class="brand-text">
+        <span class="brand-name">dGTL Retain</span>
+        <span class="brand-sub">Grant Thornton · dGTL Suite</span>
+      </div>
+    </div>
+
+    <nav class="module-tabs" id="moduleTabs">
+      <button class="tab-btn" id="tab-live" onclick="switchModule('live')">
+        <span class="tab-icon">📞</span> Live Call
+      </button>
+      <button class="tab-btn" id="tab-recording" onclick="switchModule('recording')">
+        <span class="tab-icon">🎙</span> Recording Intelligence
+      </button>
+      <button class="tab-btn" id="tab-manager" onclick="switchModule('manager')">
+        <span class="tab-icon">📊</span> Dashboard
+      </button>
+    </nav>
+
+    <div class="nav-right">
+      <div class="on-call-badge" id="onCallBadge" style="display:none">
+        <span class="ocb-dot"></span>
+        On Call &nbsp;<span class="ocb-timer" id="navTimer">00:00</span>
+      </div>
+      <div class="nav-user">
+        <div class="nav-avatar">VS</div>
+        <div class="nav-user-info">
+          <span class="nav-user-name">Vikram S.</span>
+          <span class="nav-user-role">Agent</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ============================= HOME ============================= -->
+    <div class="screen" id="screen-home">
+      <div class="home-hero">
+        <div class="home-brand">
+          <div class="home-brand-icon">R</div>
+          <div>
+            <h1 class="home-title">dGTL Retain</h1>
+            <p class="home-tagline">AI-Powered Call Intelligence &amp; Retention Platform</p>
+          </div>
+        </div>
+        <p class="home-desc">Making every insurance conversation a source of intelligence — turning each call into a retention signal, every agent into a guided expert.</p>
+        <div class="home-meta-strip">
+          <span>Grant Thornton Bharat LLP · Digital &amp; Analytics Practice</span>
+          <span class="hms-dot">·</span>
+          <span>dGTL Suite · Version 2.0</span>
+          <span class="hms-dot">·</span>
+          <span class="home-confidential">Confidential — Director Review Draft</span>
+        </div>
+      </div>
+
+      <div class="module-card-grid">
+
+        <div class="module-card" onclick="switchModule('live')">
+          <div class="mc-top">
+            <div class="mc-badge badge-agent">Agent · Real-time</div>
+            <div class="mc-icon">📞</div>
+          </div>
+          <h2 class="mc-title">Live Call Monitoring</h2>
+          <p class="mc-desc">Real-time AI nudges, sentiment tracking, compliance guidance, and Customer 360 context during active calls.</p>
+          <ul class="mc-features">
+            <li>Live sentiment bar &amp; gauge</li>
+            <li>Smart nudge engine (4 types)</li>
+            <li>Compliance checklist</li>
+            <li>Post-call summary</li>
+          </ul>
+          <button class="mc-btn mc-btn-purple">▶ Start Live Session</button>
+        </div>
+
+        <div class="module-card" onclick="switchModule('recording')">
+          <div class="mc-top">
+            <div class="mc-badge badge-qa">QA · Post-call</div>
+            <div class="mc-icon">🎙</div>
+          </div>
+          <h2 class="mc-title">Recording Intelligence</h2>
+          <p class="mc-desc">Upload any call recording for instant AI analysis — transcript, sentiment timeline, compliance scoring, and coaching flags.</p>
+          <ul class="mc-features">
+            <li>Full transcript &amp; diarisation</li>
+            <li>Sentiment timeline chart</li>
+            <li>Compliance audit scoring</li>
+            <li>Coaching recommendations</li>
+          </ul>
+          <button class="mc-btn mc-btn-blue">▶ Analyse a Recording</button>
+        </div>
+
+        <div class="module-card" onclick="switchModule('manager')">
+          <div class="mc-top">
+            <div class="mc-badge badge-mgr">Supervisor · Aggregated</div>
+            <div class="mc-icon">📊</div>
+          </div>
+          <h2 class="mc-title">Team Dashboard</h2>
+          <p class="mc-desc">Live team dashboard, flagged call queue, agent scorecards, and AI-generated coaching intelligence for supervisors.</p>
+          <ul class="mc-features">
+            <li>Live team KPI strip</li>
+            <li>Flagged call queue</li>
+            <li>Agent leaderboard</li>
+            <li>AI coaching queue</li>
+          </ul>
+          <button class="mc-btn mc-btn-purple">▶ Open Dashboard</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============================= LIVE CALL ============================= -->
+    <div class="screen screen-flex" id="screen-live" style="display:none">
+
+      <!-- SUB-TABS -->
+      <div class="live-subtabs">
+        <button class="lst-btn active" id="lst-copilot" onclick="showLiveSubview('copilot')">Live Copilot</button>
+        <button class="lst-btn" id="lst-postcall" onclick="showLiveSubview('postcall')" disabled>Post-Call Analysis</button>
+      </div>
+
+      <!-- IDLE STATE — 3 active calls -->
+      <div class="call-idle-state" id="callIdle">
+        <div class="live-monitor-hdr">
+          <div>
+            <h2 class="lmh-title">Live Call Monitor</h2>
+            <p class="lmh-sub">AI agents are actively monitoring all live conversations</p>
+          </div>
+          <div class="live-count-badge"><span class="lcb-dot"></span>3 Calls Active Now</div>
+        </div>
+
+        <div class="active-calls-grid">
+
+          <!-- Ramesh's call — primary (demo-able) -->
+          <div class="active-call-card primary-call">
+            <div class="acard-ribbon">Your Call</div>
+            <div class="acc-top">
+              <div class="acc-avatar" style="background:#6941C6">RK</div>
+              <div class="acc-info">
+                <div class="acc-agent">Ramesh K.</div>
+                <div class="acc-customer">Priya Sharma · Life Insurance Inquiry</div>
+              </div>
+              <span class="acc-live-pill"><span class="alp-dot"></span>LIVE</span>
+            </div>
+            <div class="acc-sentiment-row">
+              <span class="asr-lbl">Sentiment</span>
+              <span class="asr-val" style="color:#3B82F6">Exploring · Positive</span>
+            </div>
+            <div class="acc-flags-row">
+              <span class="acc-chip chip-blue">Needs Analysis</span>
+              <span class="acc-chip chip-green">Buy Intent 40%</span>
+            </div>
+            <div class="acc-meta-row">Duration: <strong>00:00</strong> · AI Agents: Ready</div>
+            <div class="acc-ai-bar">
+              <span class="aab-dot aab-ready"></span>Sentiment Agent
+              <span class="aab-dot aab-ready" style="margin-left:10px"></span>Copilot Agent
+              <span class="aab-dot aab-ready" style="margin-left:10px"></span>Compliance Agent
+            </div>
+            <button class="btn btn-purple btn-lg" style="margin-top:14px;width:100%" onclick="startSimulatedCall()">▶ Start Call Demo</button>
+          </div>
+
+          <!-- Rohan's call -->
+          <div class="active-call-card">
+            <div class="acc-top">
+              <div class="acc-avatar" style="background:#059669">RS</div>
+              <div class="acc-info">
+                <div class="acc-agent">Rohan Shah</div>
+                <div class="acc-customer">Kavita Singh · AML-KS77321</div>
+              </div>
+              <span class="acc-live-pill"><span class="alp-dot"></span>LIVE</span>
+            </div>
+            <div class="acc-sentiment-row">
+              <span class="asr-lbl">Sentiment</span>
+              <span class="asr-val" style="color:#059669">Positive · 78</span>
+            </div>
+            <div class="acc-flags-row">
+              <span class="acc-chip chip-green">No Flags</span>
+            </div>
+            <div class="acc-meta-row">Duration: <strong>02:15</strong> · No active nudges</div>
+            <div class="acc-ai-bar">
+              <span class="aab-dot aab-ok"></span>All AI checks passing
+            </div>
+            <button class="btn btn-outline" style="margin-top:14px;width:100%;font-size:12px" onclick="monitorCall('Rohan Shah','Kavita Singh','#059669','RS',78,'Positive','02:15',0)">👁 Monitor Call</button>
+          </div>
+
+          <!-- Priya's call -->
+          <div class="active-call-card">
+            <div class="acc-top">
+              <div class="acc-avatar" style="background:#D97706">PK</div>
+              <div class="acc-info">
+                <div class="acc-agent">Priya Kapoor</div>
+                <div class="acc-customer">Mohan Das · AML-MD55902</div>
+              </div>
+              <span class="acc-live-pill"><span class="alp-dot"></span>LIVE</span>
+            </div>
+            <div class="acc-sentiment-row">
+              <span class="asr-lbl">Sentiment</span>
+              <span class="asr-val" style="color:#D97706">Cautious · 54</span>
+            </div>
+            <div class="acc-flags-row">
+              <span class="acc-chip chip-amber">1 Nudge Active</span>
+            </div>
+            <div class="acc-meta-row">Duration: <strong>05:30</strong> · De-escalation nudge sent</div>
+            <div class="acc-ai-bar">
+              <span class="aab-dot aab-warn"></span>Sentiment declining — monitoring
+            </div>
+            <button class="btn btn-outline" style="margin-top:14px;width:100%;font-size:12px" onclick="monitorCall('Priya Kapoor','Mohan Das','#D97706','PK',54,'Cautious','05:30',1)">👁 Monitor Call</button>
+          </div>
+
+        </div><!-- end active-calls-grid -->
+      </div>
+
+      <!-- ACTIVE CALL STATE — simplified live assist -->
+      <div class="call-active-state" id="callActive" style="display:none">
+
+        <!-- SLIM HEADER -->
+        <div class="lch-bar">
+          <div class="lch-left">
+            <div class="lch-live-pill"><span class="lch-dot"></span>LIVE</div>
+            <div class="lch-cust-info">
+              <span class="lch-cust-name" id="lchCustName">Priya Sharma</span>
+              <span class="lch-cust-sub" id="lchCustSub">Software Manager · Bengaluru</span>
+            </div>
+          </div>
+          <div class="lch-mid">
+            <span class="lch-agent-lbl" id="lchAgentLbl">Agent: Ramesh K.</span>
+          </div>
+          <div class="lch-right">
+            <span class="lch-timer-val" id="callTimerDisplay">00:00</span>
+            <span class="lch-timer-lbl">Duration</span>
+          </div>
+        </div>
+
+        <!-- MAIN BODY: conversation (65%) + assist panel (35%) -->
+        <div class="live-main-body">
+
+          <!-- LEFT: CONVERSATION TRANSCRIPT -->
+          <div class="live-tx-col">
+            <div class="ltc-hdr">
+              <span>Live Transcript</span>
+              <div class="ltc-badges">
+                <span class="stage-badge" id="stageBadge">Exploring</span>
+                <span class="sentiment-badge sp-positive" id="sentimentBadgePill">😊 Positive</span>
+              </div>
+            </div>
+            <div class="live-tx-feed" id="transcriptFeed">
+              <div class="tx-placeholder" id="txPlaceholder">
+                <div class="tx-dots"><span></span><span></span><span></span></div>
+                <p>Waiting for conversation to begin…</p>
+              </div>
+            </div>
+            <div class="typing-row" id="typingRow" style="display:none">
+              <div class="typing-dots"><span></span><span></span><span></span></div>
+              <span class="typing-text">Transcribing…</span>
+            </div>
+            <!-- BOTTOM INPUT / ACTION BAR -->
+            <div class="live-input-bar">
+              <input type="text" class="live-sim-input" id="simInput" placeholder="Type a customer message to simulate…" onkeydown="if(event.key==='Enter')handleSimInput()">
+              <button class="live-sim-send" onclick="handleSimInput()">➤</button>
+              <button class="btn btn-outline btn-sm" onclick="generateQuote()">Generate Quote</button>
+              <button class="btn btn-purple btn-sm" onclick="endCall()">End Call</button>
+            </div>
+          </div>
+
+          <!-- RIGHT: LIVE ASSIST PANEL -->
+          <div class="live-assist-col">
+
+            <!-- Customer Profile -->
+            <div class="lac-section" id="custProfileSection">
+              <div class="cpc-top">
+                <div class="cpc-avatar" id="cpcAvatar">PS</div>
+                <div>
+                  <div class="cpc-name" id="cpcName">Priya Sharma</div>
+                  <div class="cpc-role" id="cpcRole">Software Manager · Bengaluru</div>
+                </div>
+              </div>
+              <div class="cpc-grid">
+                <div class="cpc-field"><span class="cpc-lbl">Age</span><span class="cpc-val">34</span></div>
+                <div class="cpc-field"><span class="cpc-lbl">Income</span><span class="cpc-val">₹18L pa</span></div>
+                <div class="cpc-field"><span class="cpc-lbl">Dependents</span><span class="cpc-val">2 kids (6, 9)</span></div>
+                <div class="cpc-field"><span class="cpc-lbl">Existing Cover</span><span class="cpc-val">₹20L grp</span></div>
+              </div>
+            </div>
+
+            <!-- Conversation Signals -->
+            <div class="lac-section" id="signalsSection">
+              <div class="lac-section-hdr">Conversation Signals</div>
+              <div class="signal-row"><span class="signal-lbl">Buy Intent</span><span class="signal-val" id="sigBuyIntent">40%</span></div>
+              <div class="signal-row"><span class="signal-lbl">Sentiment</span><span class="signal-val" id="sigSentiment">65%</span></div>
+              <div class="signal-row"><span class="signal-lbl">Engagement</span><span class="signal-val" id="sigEngagement">55%</span></div>
+            </div>
+
+            <!-- AI Copilot Live Guidance -->
+            <div class="lac-section">
+              <div class="lac-section-hdr">
+                <span>⚡ AI Copilot · Live Guidance</span>
+                <span class="lac-count" id="nudgeCount">Monitoring…</span>
+              </div>
+              <div class="lac-nudges-list" id="nudgeCards">
+                <div class="lac-empty" id="nudgePlaceholder">Analysing conversation…</div>
+              </div>
+            </div>
+
+            <!-- Sales Compliance Checklist -->
+            <div class="lac-section">
+              <div class="lac-section-hdr">Sales Compliance</div>
+              <div id="complianceList">
+                <div class="cc-item" id="cc-greet">  <span class="cc-icon pending">○</span><span class="cc-text">Greeting</span></div>
+                <div class="cc-item" id="cc-needs">   <span class="cc-icon fail">○</span><span class="cc-text cc-fail">Needs analysis completed</span></div>
+                <div class="cc-item" id="cc-product"> <span class="cc-icon pending">○</span><span class="cc-text">Product presented</span></div>
+                <div class="cc-item" id="cc-rider">   <span class="cc-icon pending">○</span><span class="cc-text">Rider discussed</span></div>
+                <div class="cc-item" id="cc-close">   <span class="cc-icon pending">○</span><span class="cc-text">Professional closing</span></div>
+              </div>
+            </div>
+
+            <!-- Detected Signals -->
+            <div class="lac-section">
+              <div class="lac-section-hdr">Detected Signals</div>
+              <div id="intentsList">
+                <div class="intent-row"><span class="ir-name">Life Insurance Inquiry</span><span class="ir-score">0.95</span></div>
+              </div>
+            </div>
+
+          </div><!-- end live-assist-col -->
+        </div><!-- end live-main-body -->
+
+      </div><!-- end callActive -->
+    </div><!-- end screen-live -->
+
+    <!-- ============================= POST-CALL SUMMARY ============================= -->
+    <div class="screen" id="screen-postcall" style="display:none">
+      <div class="postcall-wrap">
+        <div class="postcall-hdr">
+          <div class="pch-left">
+            <h2>Post-Call Analysis</h2>
+            <span class="ai-badge-sm">✦ AI Generated</span>
+          </div>
+          <div class="pch-actions">
+            <button class="btn btn-outline" onclick="exportPostCallPDF()">Export PDF</button>
+            <button class="btn btn-purple" onclick="flagForManager()">Flag for Review</button>
+          </div>
+        </div>
+        <div id="postcallContent"></div>
+      </div>
+    </div>
+
+    <!-- ============================= RECORDING ============================= -->
+    <div class="screen" id="screen-recording" style="display:none">
+
+      <!-- UPLOAD VIEW -->
+      <div id="uploadView">
+        <div class="upload-page-header">
+          <h2>Stored Call Recording Intelligence</h2>
+          <p>Upload any call recording to receive a full AI intelligence report in under 5 seconds — transcript, sentiment, compliance, and coaching recommendations.</p>
+        </div>
+
+        <div class="upload-zone" id="uploadZone"
+          ondragover="event.preventDefault(); this.classList.add('dragging')"
+          ondragleave="this.classList.remove('dragging')"
+          ondrop="handleFileDrop(event)"
+          onclick="document.getElementById('fileInput').click()">
+          <div class="uz-graphic">🎙</div>
+          <p class="uz-main">Drop your call recording here, or <span class="uz-link">click to browse</span></p>
+          <p class="uz-sub">Supported: WAV · MP3 · M4A &nbsp;|&nbsp; Max 200 MB</p>
+          <input type="file" id="fileInput" accept=".wav,.mp3,.m4a" onchange="handleFileSelect(event)" style="display:none">
+        </div>
+
+        <div class="upload-progress-area" id="uploadProgressArea" style="display:none">
+          <div class="upa-file" id="upaFile"></div>
+          <div class="upa-bar"><div class="upa-fill" id="upaFill"></div></div>
+          <span class="upa-status" id="upaStatus">Uploading…</span>
+        </div>
+
+      </div>
+
+      <!-- PROCESSING OVERLAY -->
+      <div class="processing-screen" id="processingScreen" style="display:none">
+        <div class="proc-card">
+          <div class="proc-spinner-ring"></div>
+          <h3>AI agents analysing your call…</h3>
+          <div class="proc-agent-list">
+            <div class="pa-row" id="pa-transcript"><span class="pa-dot running"></span><span class="pa-name">Transcript Agent</span><span class="pa-st" id="pas-transcript">Running…</span></div>
+            <div class="pa-row" id="pa-sentiment"><span class="pa-dot running"></span><span class="pa-name">Sentiment Agent</span><span class="pa-st" id="pas-sentiment">Running…</span></div>
+            <div class="pa-row" id="pa-compliance"><span class="pa-dot running"></span><span class="pa-name">Compliance Agent</span><span class="pa-st" id="pas-compliance">Running…</span></div>
+            <div class="pa-row" id="pa-coaching"><span class="pa-dot running"></span><span class="pa-name">Coaching Agent</span><span class="pa-st" id="pas-coaching">Running…</span></div>
+          </div>
+          <p class="proc-elapsed" id="procElapsed">0s elapsed</p>
+        </div>
+      </div>
+
+      <!-- ANALYSIS VIEW: 3 PANELS -->
+      <div class="analysis-view" id="analysisView" style="display:none">
+        <div class="analysis-topbar">
+          <div class="atb-left">
+            <button class="btn btn-outline btn-sm" onclick="resetRecording()">← New Upload</button>
+            <span class="atb-filename" id="atbFilename">demo_call_recording_LP84429.wav</span>
+            <span class="atb-score-pill" id="atbScorePill">Score: 54/100</span>
+          </div>
+          <div class="atb-right">
+            <button class="btn btn-outline btn-sm" onclick="flagRecordingForManager()">Flag for Manager Review</button>
+            <button class="btn btn-purple btn-sm" onclick="exportRecordingReport()">Export Report</button>
+          </div>
+        </div>
+
+        <div class="three-panel-layout">
+
+          <!-- PANEL A: Audio Player -->
+          <div class="panel-col panel-a">
+            <div class="panel-section-title">Recording &amp; Playback</div>
+
+            <div class="rec-meta-list">
+              <div class="rml-row"><span class="rml-lbl">File</span><span class="rml-val" id="recFileName">—</span></div>
+              <div class="rml-row"><span class="rml-lbl">Duration</span><span class="rml-val">9m 42s</span></div>
+              <div class="rml-row"><span class="rml-lbl">Language</span><span class="rml-val">Hindi + English (Hinglish)</span></div>
+              <div class="rml-row"><span class="rml-lbl">Speakers</span><span class="rml-val">AGENT (Vikram) · CUSTOMER (Ramesh)</span></div>
+              <div class="rml-row"><span class="rml-lbl">Analysed</span><span class="rml-val" id="recTimestamp">—</span></div>
+            </div>
+
+            <div class="audio-player-wrap">
+              <audio id="audioEl" controls style="width:100%;border-radius:6px;margin-bottom:10px">
+                Your browser does not support audio playback.
+              </audio>
+              <div class="waveform-container">
+                <svg id="waveformSvg" width="100%" height="56" viewBox="0 0 280 56" preserveAspectRatio="none"></svg>
+                <div id="wfMarkerLayer"></div>
+              </div>
+              <div class="speed-row">
+                <span class="speed-lbl">Speed:</span>
+                <button class="sp-btn active" onclick="setSpeed(1,this)">1×</button>
+                <button class="sp-btn" onclick="setSpeed(1.5,this)">1.5×</button>
+                <button class="sp-btn" onclick="setSpeed(2,this)">2×</button>
+              </div>
+            </div>
+
+            <div class="tts-play-row">
+              <button class="btn btn-purple btn-sm" id="ttsBtn" onclick="playTranscriptAloud()">🔊 Play Call Aloud</button>
+              <span class="tts-hint" id="ttsStatus">Reads the transcript using AI voice synthesis</span>
+            </div>
+
+            <div class="flagged-moments-panel">
+              <p class="fmp-title">⚑ Flagged Moments</p>
+              <button class="fm-btn fm-red" onclick="seekAudio(252)">
+                <span class="fm-ts">4:12</span>
+                <span class="fm-desc">Surrender threat — churn signal</span>
+              </button>
+              <button class="fm-btn fm-green" onclick="seekAudio(390)">
+                <span class="fm-ts">6:30</span>
+                <span class="fm-desc">Upsell signal — education plan</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PANEL B: Transcript -->
+          <div class="panel-col panel-b">
+            <div class="panel-section-title">
+              Full Transcript
+              <input type="text" class="tx-search-input" id="txSearch" placeholder="Search transcript…" oninput="searchTranscript(this.value)">
+            </div>
+            <div class="full-tx-feed" id="fullTxFeed">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- PANEL C: AI Report -->
+          <div class="panel-col panel-c">
+            <div class="panel-section-title">AI Intelligence Report</div>
+            <div class="ai-report-body" id="aiReportBody">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+        </div><!-- end three-panel-layout -->
+      </div><!-- end analysisView -->
+    </div><!-- end screen-recording -->
+
+    <!-- ============================= MANAGER VIEW ============================= -->
+    <div class="screen screen-flex" id="screen-manager" style="display:none">
+
+      <!-- MANAGER TOP BAR -->
+      <div class="mgr-topbar">
+        <div class="mgr-tb-left">
+          <h2 class="mgr-title">Dashboard</h2>
+          <div class="mgr-filter-tabs">
+            <button class="mft-btn active" onclick="setMgrFilter('today',this)">Today</button>
+            <button class="mft-btn" onclick="setMgrFilter('week',this)">This Week</button>
+            <button class="mft-btn" onclick="setMgrFilter('mtd',this)">MTD</button>
+            <button class="mft-btn" id="mftCustomBtn" onclick="toggleCustomRangePanel()">Custom</button>
+          </div>
+        </div>
+        <button class="btn btn-purple" id="genSummaryBtn" onclick="openManagerSummary()">✦ Generate Summary</button>
+      </div>
+
+      <!-- INLINE CUSTOM RANGE PANEL -->
+      <div class="custom-range-inline" id="customRangeInline" style="display:none">
+        <div class="cri-field">
+          <label class="cri-lbl">Agent</label>
+          <select id="crmAgentSelect" class="crm-select">
+            <option value="all">All Agents (Team)</option>
+            <option value="A01">Vikram Nair</option>
+            <option value="A02">Priya Kapoor</option>
+            <option value="A03">Rohan Shah</option>
+            <option value="A04">Anjali Rao</option>
+            <option value="A05">Suresh Kumar</option>
+          </select>
+        </div>
+        <div class="cri-field">
+          <label class="cri-lbl">Start Date</label>
+          <input type="date" id="crmStartDate" class="crm-input" value="2026-06-01" max="2026-06-19">
+        </div>
+        <div class="cri-field">
+          <label class="cri-lbl">End Date</label>
+          <input type="date" id="crmEndDate" class="crm-input" value="2026-06-19" max="2026-06-19">
+        </div>
+        <button class="btn btn-purple btn-sm" onclick="applyCustomRange()">Apply</button>
+        <button class="btn btn-outline btn-sm" onclick="toggleCustomRangePanel()">Cancel</button>
+      </div>
+
+      <!-- KPI STRIP -->
+      <div class="mgr-kpi-strip">
+        <div class="mgr-kpi-card" id="kpiCard1">
+          <p class="mkc-label" id="kpiLabel1">Calls Today</p>
+          <p class="mkc-value" id="kpiValue1">124</p>
+          <p class="mkc-status s-green" id="kpiStatus1">🟢 Live count</p>
+        </div>
+        <div class="mgr-kpi-card mkc-warn" id="kpiCard2">
+          <p class="mkc-label">Avg Call Score</p>
+          <p class="mkc-value" id="kpiValue2">67<span class="mkc-unit">/100</span></p>
+          <p class="mkc-status s-amber" id="kpiStatus2">⚠ Below target (75)</p>
+        </div>
+        <div class="mgr-kpi-card mkc-alert mkc-clickable" id="kpiCard3" onclick="focusQueueSection('critical')">
+          <p class="mkc-label">Flagged Calls</p>
+          <p class="mkc-value" id="kpiValue3">12</p>
+          <p class="mkc-status s-red" id="kpiStatus3">🔴 Require review</p>
+        </div>
+        <div class="mgr-kpi-card mkc-clickable" id="kpiCard4" onclick="focusQueueSection('live')">
+          <p class="mkc-label" id="kpiLabel4">Active Live Calls</p>
+          <p class="mkc-value" id="kpiValue4">3</p>
+          <p class="mkc-status s-green" id="kpiStatus4">🟢 In progress</p>
+        </div>
+      </div>
+
+      <!-- MGR BODY: 3 COLUMNS -->
+      <div class="mgr-body">
+
+        <!-- COL 1: FLAGGED QUEUE -->
+        <div class="mgr-col mgr-q-col">
+          <div class="mgr-col-hdr">
+            <span class="mgr-col-title">Flagged Call Queue</span>
+            <span class="queue-badge" id="queueBadge">12</span>
+          </div>
+
+          <p class="q-section-lbl q-lbl-red" id="qSectionCritical">🔴 Critical</p>
+          <div id="dynamicFlaggedItems"></div>
+          <div class="q-item q-critical q-selected" id="qi-C001" onclick="selectQueueItem('C001',this)">
+            <div class="qi-top"><span class="qi-cust">Ramesh Sharma</span><span class="qi-sc sc-low">54</span></div>
+            <div class="qi-agent-line">Agent: Vikram Nair · 10:42 AM</div>
+            <div class="qi-flag qi-flag-red">Compliance + Churn Risk</div>
+          </div>
+
+          <p class="q-section-lbl q-lbl-amber">🟡 Moderate</p>
+          <div class="q-item q-moderate" id="qi-C002" onclick="selectQueueItem('C002',this)">
+            <div class="qi-top"><span class="qi-cust">Deepa Menon</span><span class="qi-sc sc-mid">62</span></div>
+            <div class="qi-agent-line">Agent: Suresh Kumar · 09:18 AM</div>
+            <div class="qi-flag qi-flag-amber">Missed Upsell</div>
+          </div>
+          <div class="q-item q-moderate" id="qi-C003" onclick="selectQueueItem('C003',this)">
+            <div class="qi-top"><span class="qi-cust">Anil Verma</span><span class="qi-sc sc-mid">67</span></div>
+            <div class="qi-agent-line">Agent: Anjali Rao · 11:05 AM</div>
+            <div class="qi-flag qi-flag-amber">Escalation</div>
+          </div>
+          <div class="q-item q-moderate" id="qi-C004" onclick="selectQueueItem('C004',this)">
+            <div class="qi-top"><span class="qi-cust">Sunita Patel</span><span class="qi-sc sc-mid">71</span></div>
+            <div class="qi-agent-line">Agent: Priya Kapoor · 09:55 AM</div>
+            <div class="qi-flag qi-flag-amber">Churn Risk</div>
+          </div>
+
+          <p class="q-section-lbl q-lbl-green" id="qSectionLive">🟢 Active Now</p>
+          <div class="q-item q-live" onclick="selectLiveCall('Ramesh K.','Priya Sharma')">
+            <div class="qi-top"><span class="qi-cust">Ramesh K.</span><span class="live-pill">LIVE</span></div>
+            <div class="qi-agent-line">Customer: Priya Sharma · Exploring</div>
+            <div class="qi-flag qi-flag-green">Sentiment: Positive</div>
+          </div>
+          <div class="q-item q-live" onclick="selectLiveCall('Rohan Shah','Kavita Singh')">
+            <div class="qi-top"><span class="qi-cust">Rohan Shah</span><span class="live-pill">LIVE</span></div>
+            <div class="qi-agent-line">Customer: Kavita Singh · 02:15</div>
+            <div class="qi-flag qi-flag-green">Sentiment: Positive</div>
+          </div>
+          <div class="q-item q-live" onclick="selectLiveCall('Priya Kapoor','Mohan Das')">
+            <div class="qi-top"><span class="qi-cust">Priya Kapoor</span><span class="live-pill">LIVE</span></div>
+            <div class="qi-agent-line">Customer: Mohan Das · 05:30</div>
+            <div class="qi-flag qi-flag-amber">Sentiment: Cautious</div>
+          </div>
+        </div>
+
+        <!-- COL 2: CALL DETAIL -->
+        <div class="mgr-col mgr-detail-col">
+          <div class="mgr-col-hdr">
+            <span class="mgr-col-title" id="mgrDetailTitle">Call Detail</span>
+          </div>
+          <div class="mgr-detail-body" id="mgrDetailBody">
+            <div class="detail-empty">
+              <div class="de-icon">📋</div>
+              <p>Select a call from the queue to view details here.</p>
+            </div>
+          </div>
+          <div class="coaching-note-row" id="coachingNoteRow" style="display:none">
+            <input type="text" class="cnr-input" id="coachingNoteInput" placeholder="Send a real-time coaching note to the agent…">
+            <button class="btn btn-purple btn-sm" onclick="sendCoachingNote()">Send</button>
+          </div>
+        </div>
+
+        <!-- COL 3: TEAM INTELLIGENCE -->
+        <div class="mgr-col mgr-team-col">
+          <div class="mgr-col-hdr">
+            <span class="mgr-col-title">Team Intelligence</span>
+          </div>
+
+          <div class="team-section">
+            <p class="ts-title">Agent Leaderboard</p>
+            <div id="leaderboard"></div>
+          </div>
+
+          <div class="team-section">
+            <p class="ts-title">Team Sentiment Distribution</p>
+            <div class="donut-wrap">
+              <svg id="donutSvg" viewBox="0 0 140 140" width="130" height="130"></svg>
+              <div class="donut-legend">
+                <div class="dl-row"><span class="dl-dot" style="background:#059669"></span><span id="donutPosLbl">Positive — 45%</span></div>
+                <div class="dl-row"><span class="dl-dot" style="background:#3B82F6"></span><span id="donutNeuLbl">Neutral — 35%</span></div>
+                <div class="dl-row"><span class="dl-dot" style="background:#DC2626"></span><span id="donutNegLbl">Negative — 20%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="team-section">
+            <p class="ts-title">Compliance Adherence</p>
+            <div class="compliance-prog">
+              <div class="cp-bar"><div class="cp-fill" id="cpFill" style="width:77%"></div></div>
+              <div class="cp-meta"><span class="cp-val" id="cpVal">77%</span><span class="cp-target">Target: 90%</span></div>
+            </div>
+          </div>
+
+          <div class="team-section">
+            <p class="ts-title">AI Coaching Queue</p>
+            <div id="coachingQueueList"></div>
+          </div>
+
+        </div><!-- end mgr-team-col -->
+      </div><!-- end mgr-body -->
+    </div><!-- end screen-manager -->
+
+  </main><!-- end main-content -->
+</div><!-- end app -->
+
+<!-- ===== COACHING MODULE MODAL ===== -->
+<div class="modal-overlay" id="coachingOverlay" onclick="closeModal('coaching')"></div>
+<div class="modal-box" id="coachingModal">
+  <div class="modal-hdr">
+    <h3 class="modal-title" id="coachingModalTitle">Coaching Module</h3>
+    <button class="modal-x" onclick="closeModal('coaching')">×</button>
+  </div>
+  <div class="modal-body" id="coachingModalBody"></div>
+</div>
+
+<!-- ===== AGENT SCORECARD MODAL ===== -->
+<div class="modal-overlay" id="scorecardOverlay" onclick="closeModal('scorecard')"></div>
+<div class="modal-box" id="scorecardModal">
+  <div class="modal-hdr">
+    <h3 class="modal-title" id="scorecardModalTitle">Agent Scorecard</h3>
+    <button class="modal-x" onclick="closeModal('scorecard')">×</button>
+  </div>
+  <div class="modal-body" id="scorecardModalBody"></div>
+</div>
+
+<!-- ===== MANAGER SUMMARY MODAL ===== -->
+<div class="modal-overlay" id="summaryOverlay" onclick="closeModal('summary')"></div>
+<div class="modal-box modal-wide" id="summaryModal">
+  <div class="modal-hdr">
+    <div class="modal-hdr-left">
+      <span class="modal-hdr-icon">✦</span>
+      <h3 class="modal-title">Team Performance Summary</h3>
+    </div>
+    <button class="modal-x" onclick="closeModal('summary')">×</button>
+  </div>
+  <div class="modal-body" id="summaryModalBody">
+    <div id="summaryLoading">
+      <div class="sum-prog-bar"><div class="sum-prog-fill" id="sumFill"></div></div>
+      <p class="sum-loading-lbl">Manager Intelligence Agent compiling team insights…</p>
+    </div>
+    <div id="summaryOutput" style="display:none">
+      <div class="sum-out-hdr">
+        <span class="ai-badge-sm">✦ AI Generated</span>
+        <div class="sum-out-actions">
+          <button class="btn btn-outline btn-sm" onclick="showToast('Copied to clipboard','success')">Copy</button>
+          <button class="btn btn-outline btn-sm" onclick="exportManagerSummaryPDF()">Export PDF</button>
+        </div>
+      </div>
+      <div class="sum-out-body" id="sumOutBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
